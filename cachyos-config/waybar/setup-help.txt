@@ -1,0 +1,7 @@
+Hi! My style and config files have my own preferences within the custom widget for my taskbar that you may not use like:
+- zen, rnote, console, virtual keyboard
+Change those to what's wanted or remove.
+
+There also may be dependencies that you do not have like blueman or bluetooh, just use whats preferred but I found it to be the cleanest.
+
+Thank you!
