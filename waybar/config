@@ -1,0 +1,159 @@
+{
+    "layer": "top",
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "modules-left": [
+        "niri/workspaces",
+        "group/taskbar",
+        "tray"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "bluetooth",
+        "pulseaudio",
+        "group/hardware",
+        "group/power",
+        "custom/power"
+    ],
+    "group/hardware": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "custom/gpu"]
+    },
+    "group/taskbar": {
+        "orientation": "horizontal",
+        "modules": ["custom/zen-browser", "custom/xournalpp", "custom/konsole", "custom/wvkbd"]
+    },
+    "group/power": {
+        "orientation": "horizontal",
+        "modules": ["battery", "power-profiles-daemon"]
+    },
+    "pulseaudio": {
+        "tooltip": false,
+        "scroll-step": 5,
+        "format": "<span size='x-large'>{icon}</span> {volume}%",
+        "format-muted": "<span size='x-large'>{icon}</span> {volume}%",
+        "on-click": "pavucontrol",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
+    },
+    "battery": {
+        "states": {
+            "good": 80,
+            "warning": 40,
+            "critical": 20
+        },
+        "format": "<span size='x-large'>{icon}</span> {capacity}%",
+        "format-charging": "<span size='x-large'></span> {capacity}%",
+        "format-plugged": "<span size='x-large'></span> {capacity}%",
+        "format-alt": "<span size='x-large'>{icon}</span> {time}",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 10
+    },
+    "clock": {
+        "timezone": "America/Indianapolis",
+        "format": "{:%I:%M %p}",
+        "tooltip-format": "<big>{:%A %Y-%m-%d %H:%M:%S}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 1
+    },
+    "cpu": {
+        "interval": 3,
+        "format": "<span size='x-large'></span> {usage}%",
+        "max-length": 10
+    },
+    "memory": {
+        "interval": 3,
+        "format": "<span size='x-large'></span> {}%",
+        "max-length": 10
+    },
+    "bluetooth": {
+        "format": "<span size='large'></span> {status}",
+        "format-connected": "<span size='large'></span> {device_alias}",
+        "format-connected-battery": "<span size='large'></span> {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+    "custom/launcher": {
+        "format": "∞",
+        "on-click": "fuzzel",
+        "on-click-right": "killall fuzzel"
+    },
+    "custom/power": {
+        "format": " ⏻  ",
+        "on-click": "wlogout"
+    },
+    "user": {
+        "format": "{user}",
+        "interval": 60,
+        "height": 30,
+        "width": 30,
+        "icon": true,
+        "on-click": "fuzzel",
+        "on-click-right": "killall fuzzel"
+    },
+    "custom/notifications": {
+        "format": ""
+    },
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": ""
+        }
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "performance": "high",
+            "balanced": "med",
+            "power-saver": "low"
+        }
+    },
+    "custom/zen-browser": {
+        "format": "󰈹",
+        "tooltip": false,
+        "on-click": "zen-browser"
+    },
+    "custom/xournalpp": {
+        "format": "󰎞",
+        "tooltip": false,
+        "on-click": "xournalpp"
+    },
+    "custom/konsole": {
+        "format": "모",
+        "tooltip": false,
+        "on-click": "konsole"
+    },
+    "custom/wvkbd": {
+        "format": "󰌌",
+        "tooltip": false,
+        "on-click": "pkill wvkbd-mobintl || wvkbd-mobintl --landscape-layers landscape",
+        "on-click-right": "pkill wvkbd-mobintl"
+    },
+    "custom/gpu": {
+        "format": "<span size='xx-large'>󰢮</span> {}%",
+        "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | tr -d ' \\n' || echo 0",
+        "interval": 3,
+        "tooltip": false
+    }
+}

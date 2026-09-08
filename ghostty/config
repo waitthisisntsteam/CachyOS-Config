@@ -1,0 +1,10 @@
+font-size = 10
+theme = Gruvbox Material Dark
+shell-integration-features = no-cursor,sudo,no-title
+cursor-style = block
+adjust-cell-height = 10%
+# background-opacity = 1.0
+# mouse-hide-while-typing = false
+mouse-scroll-multiplier = 2
+window-padding-balance = true
+window-save-state = always

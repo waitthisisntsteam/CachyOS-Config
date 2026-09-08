@@ -1,0 +1,111 @@
+* {
+    border: none;
+    font-family: "JetBrains Mono";
+    font-weight: bold;
+}
+window#waybar {
+    background-color: rgba(40, 32, 28, 0.65);
+    border: none;
+    border-bottom: 2px solid rgba(100, 81, 97, 0.5);
+    border-radius: 0;
+}
+tooltip {
+    background-color: rgba(40, 32, 28, 0.8);
+    border: none;
+}
+tooltip label {
+    color: #a8a07a;
+}
+#network,
+#tray,
+#user,
+#custom-power,
+#custom-media,
+#custom-notifications {
+    color: #8ea8b8;
+    background-color: transparent;
+    padding: 5px 6px;
+    margin: 0px 1px;
+}
+#bluetooth {
+    color: #b0a8c2;
+    background-color: transparent;
+    padding: 5px 6px;
+    margin: 0px 1px;
+}
+#pulseaudio {
+    color: #a87a7a;
+    background-color: transparent;
+    padding: 5px 6px;
+    margin: 0px 1px;
+}
+#clock {
+    color: #B89C54;
+    background-color: transparent;
+    padding: 5px 6px;
+    margin: 0px 1px;
+}
+#hardware {
+    border: none;
+    border-radius: 0;
+    margin: 2px 4px 2px 2px;
+}
+#cpu,
+#memory,
+#custom-gpu {
+    color: #b8a88e;
+    background-color: transparent;
+    padding: 5px 8px;
+    margin: 0px;
+}
+#taskbar {
+    border: none;
+    border-radius: 0;
+    margin: 2px 4px;
+}
+#custom-zen-browser,
+#custom-xournalpp,
+#custom-wvkbd {
+    color: #b87a7a;
+    background-color: transparent;
+    padding: 5px 8px;
+    margin: 0px;
+    font-size: 20px;
+}
+#custom-konsole {
+    color: #b87a7a;
+    background-color: transparent;
+    padding: 5px 8px;
+    margin: 0px;
+    font-size: 12px;
+}
+#custom-xournalpp {
+    padding: 5px 7px;
+    margin-left: -1px;
+}
+#workspaces {
+    border: none;
+    border-radius: 0;
+    margin: 2px 4px;
+}
+#workspaces button {
+    color: #645161;
+    padding: 5px 6px;
+}
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: transparent;
+    color: #7abdc4;
+}
+#power {
+    border: none;
+    border-radius: 0;
+    margin: 2px 4px;
+}
+#battery,
+#power-profiles-daemon {
+    color: #8a7e8e;
+    background-color: transparent;
+    padding: 5px 8px;
+    margin: 0px;
+}

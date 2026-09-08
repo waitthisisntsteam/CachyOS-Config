@@ -1,0 +1,152 @@
+// =====================================================
+// NIRI CONFIGURATION
+// =====================================================
+
+// --- Startup Applications ---
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/erik/Pictures/Wallpapers/tree.png"
+spawn-at-startup "bash" "/home/erik/.config/niri/auto-refresh.sh"
+
+// --- Input Settings ---
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+    touchpad {
+        tap
+    }
+    mouse {
+    }
+}
+
+// --- Key Bindings ---
+binds {
+
+    // =========================================
+    // SYSTEM / SESSION
+    // =========================================
+    Mod+Shift+E { quit; }                    // Log out of Niri
+    Mod+Shift+Slash { show-hotkey-overlay; } // Show hotkey help
+
+    // =========================================
+    // APPLICATIONS
+    // =========================================
+    Mod+Return { spawn "ghostty"; }          // Open Terminal
+    Mod+Space { spawn "fuzzel"; }            // Open App Launcher
+
+    // =========================================
+    // WINDOW ACTIONS
+    // =========================================
+    Mod+Q { close-window; }                  // Close active window
+    Mod+F { maximize-column; }               // Maximize column
+    Mod+C { center-column; }                 // Center column
+    Mod+O repeat=false { toggle-overview; }  // Toggle overview
+
+    // =========================================
+    // FOCUS NAVIGATION
+    // =========================================
+    // -- Column Focus (Arrow Keys) --
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+
+    // -- Column Focus (First/Last) --
+    Mod+Z { focus-column-first; }
+    Mod+X { focus-column-last; }
+
+    // -- Workspace Focus --
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+
+    Mod+W repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
+
+    // =========================================
+    // MOVE WINDOWS / COLUMNS
+    // =========================================
+    // -- Move Column (Arrow Keys) --
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+
+    // -- Move Column to Workspace --
+    Mod+Shift+U { move-column-to-workspace-down; }
+    Mod+Shift+I { move-column-to-workspace-up; }
+
+    // -- Move Column to Monitor --
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+
+    // =========================================
+    // MOUSE SCROLL NAVIGATION
+    // =========================================
+    // -- Column Focus with Scroll --
+    Mod+WheelScrollUp   { focus-column-right; }
+    Mod+WheelScrollDown { focus-column-left; }
+
+    // -- Workspace Focus with Scroll --
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+
+    // =========================================
+    // RESIZE WINDOWS
+    // =========================================
+    Mod+E { set-column-width "-10%"; }
+    Mod+R { set-column-width "+10%"; }
+
+    // =========================================
+    // SCREENSHOTS
+    // =========================================
+    Mod+K { screenshot-screen; }     // Screenshot entire screen
+    Mod+J { screenshot-window; }     // Screenshot active window
+    Mod+L { spawn "sh" "-c" "grim -g \"$(slurp)\" - | satty --filename -"; }    // Snipping tool
+
+    // =========================================
+    // MEDIA / HARDWARE CONTROLS
+    // =========================================
+    // -- Volume --
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    Mod+P                allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; } // Mic mute
+
+    // -- Media Playback --
+    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    // -- Brightness --
+    Mod+M allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    Mod+N allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+}
+
+// --- Window Rules ---
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+    opacity 0.8
+    draw-border-with-background false
+}
+
+// --- Layout Settings ---
+layout {
+    gaps 5
+    center-focused-column "never"
+    default-column-width { proportion 0.5; }
+
+    // Focus ring settings
+    focus-ring {
+        width 0
+        active-color "#8a7e8e" //For some reason the border goes blue if i remove this line even tho it doesnt exist !
+    }
+
+    // Border for unfocused windows
+    border {
+        width 1
+        active-color "#8a7e8e"
+        inactive-color "#505050"
+    }
+}
